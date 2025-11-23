@@ -225,4 +225,18 @@ elif menu == "IA — Previsão":
 # IA — RISCO DE FALTA
 # --------------------------------------------------
 elif menu == "IA — Risco de Falta":
-    st.sub
+    st.subheader("⚠️ Risco de Falta (IA)")
+
+    if df_prod.empty:
+        st.warning("Nenhum produto cadastrado.")
+    else:
+        dias = st.number_input("Dias de projeção", 1, 60, 14)
+
+        df = ia.risk_of_shortage(days=dias, db_path=str(DB_PATH))
+
+        if df.empty:
+            st.info("Nenhum risco detectado.")
+        else:
+            st.dataframe(df, use_container_width=True)
+            st.download_button("Baixar CSV", export_csv(df), "risco_falta.csv")
+
